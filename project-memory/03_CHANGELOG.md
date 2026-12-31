@@ -368,3 +368,16 @@ This file maintains an immutable, append-only record of all codebase, configurat
 - **How Tested & Result:** Ran `php -l` on all 3 PHP files (0 syntax errors). Flushed WP & Nginx caches and verified live via `curl`: homepage `<h1>` count = 1; all 3 favicon assets return HTTP 200 and link tags render in `<head>`; `Organization` `@type` emitted on homepage; `robots.txt` lists all 7 AI/search bots; sample cluster post (`human-hair-wigs-price-in-kenya-guide/`) emits `FAQPage` JSON-LD and renders "Related Hair & Wigs Guides"; `/project-memory/00_README_FOR_AI.md` returns HTTP 403.
 - **Breaking Risk:** Low. Visual styling is preserved; `sameAs` and GA4 output nothing until real values are configured.
 - **How to Undo:** `git revert` the CHG-020 commit and flush WP + Nginx caches.
+
+---
+
+### CHG-021
+- **Date & Time:** 2026-12-31 01:33 UTC
+- **Linked Command:** [CMD-021](./02_COMMAND_LOG.md#cmd-021)
+- **Type:** Added / Config
+- **What Changed & Why:** Added Google Search Console site verification `<meta name="google-site-verification" content="ZI33qRcP_vLfp_j8g_kZ06k4wMG0bUX9DYkpW_1nUiE" />` inside `wp_head` priority 2 in `inc/seo-aeo.php`, reloaded PHP-FPM opcache, and flushed WP + Nginx caches. Verified property ownership, submitted `wp-sitemap.xml`, and requested indexing for `https://clearance.co.ke/` in GSC.
+- **Files Touched:**
+  - `/var/www/clearance/wp-content/themes/clearance-deal/inc/seo-aeo.php`
+- **How Tested & Result:** Verified via `curl -s https://clearance.co.ke/ | grep google-site-verification` (present), `php -l` (0 errors), and GSC live ownership verification (**Verified**), Sitemap (**Success**), and URL Inspection (**Indexing requested**).
+- **Breaking Risk:** None.
+- **How to Undo:** Remove the `google-site-verification` meta tag line from `inc/seo-aeo.php` (note: removing it will break GSC ownership re-verification).

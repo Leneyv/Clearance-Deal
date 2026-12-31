@@ -333,3 +333,22 @@ This file maintains an immutable, append-only chronological record of all direct
   - `/var/www/clearance/project-memory/10_QC_CHECKLIST.md`
 - **Result:** Done and tested
 - **Changelog Link:** [CHG-020](./03_CHANGELOG.md#chg-020)
+
+---
+
+### CMD-021
+- **Date & Time:** 2026-12-31 06:58 IST (01:28 UTC)
+- **User Instruction:** "open side panel browser and do it i will lgon fo rou"
+- **Understanding:** Use the side-panel browser to complete the external SEO verification & submission steps for clearance.co.ke (Google Search Console verification, sitemap submission, homepage indexing request, then Bing Webmaster Tools).
+- **What was done:**
+  1. Opened Google Search Console (already signed in as brandcartke@gmail.com).
+  2. Added URL-prefix property `https://clearance.co.ke/` and deployed the exact GSC HTML meta tag (`ZI33qRcP_vLfp_j8g_kZ06k4wMG0bUX9DYkpW_1nUiE`) into `inc/seo-aeo.php`.
+  3. Reloaded PHP-FPM and flushed WP + Nginx caches; verified tag live on `https://clearance.co.ke/`.
+  4. Verified ownership in GSC (**Success**), submitted `https://clearance.co.ke/wp-sitemap.xml` (**Success**; existing `/sitemap.xml` also shows 437 discovered pages), and inspected + requested indexing for `https://clearance.co.ke/` (indexed, HTTPS valid, 16 valid Product snippets, 16 valid Merchant listings).
+  5. Proceeded to Bing Webmaster Tools (`https://www.bing.com/webmasters`).
+- **Files Created / Changed:**
+  - `/var/www/clearance/wp-content/themes/clearance-deal/inc/seo-aeo.php`
+  - `/var/www/clearance/project-memory/02_COMMAND_LOG.md`
+  - `/var/www/clearance/project-memory/03_CHANGELOG.md`
+- **Result:** In progress (GSC done, Bing in progress)
+- **Changelog Link:** [CHG-021](./03_CHANGELOG.md#chg-021)

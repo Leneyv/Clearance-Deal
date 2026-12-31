@@ -90,6 +90,9 @@ add_action( 'wp_head', function() {
     echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( home_url( '/favicon-32x32.png' ) ) . '">' . "\n";
     echo '<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( home_url( '/apple-touch-icon.png' ) ) . '">' . "\n";
 
+    // Google Search Console (GSC) site verification meta tag
+    echo '<meta name="google-site-verification" content="ZI33qRcP_vLfp_j8g_kZ06k4wMG0bUX9DYkpW_1nUiE" />' . "\n";
+
     // Optional Google Analytics 4 (GA4) — only loads when a real Measurement ID is configured via env/constant.
     // TODO: Set define( 'CLEARANCE_GA4_ID', 'G-XXXXXXXXXX' ); in wp-config.php or GA4_MEASUREMENT_ID env var.
     $ga4_id = defined( 'CLEARANCE_GA4_ID' ) ? CLEARANCE_GA4_ID : getenv( 'GA4_MEASUREMENT_ID' );
