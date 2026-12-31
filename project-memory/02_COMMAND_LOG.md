@@ -350,5 +350,5 @@ This file maintains an immutable, append-only chronological record of all direct
   - `/var/www/clearance/wp-content/themes/clearance-deal/inc/seo-aeo.php`
   - `/var/www/clearance/project-memory/02_COMMAND_LOG.md`
   - `/var/www/clearance/project-memory/03_CHANGELOG.md`
-- **Result:** In progress (GSC done, Bing in progress)
+- **Result:** Done and tested (GSC verified + sitemap submitted + indexing requested; Bing sitemap submitted & Processing)
 - **Changelog Link:** [CHG-021](./03_CHANGELOG.md#chg-021)

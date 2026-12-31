@@ -297,3 +297,15 @@ This checklist provides repeatable, step-by-step test routines that any human en
 - **Expected Result:** 1 `<h1>`, HTTP 200 on favicons, `Organization` schema present, 7 AI/search bots listed in `robots.txt`, `FAQPage` = 1, Related Guides = 1.
 - **Status:** **Pass**
 - **Date Tested:** 2026-12-31
+
+---
+
+### QC-19: Google Search Console & Bing Webmaster Tools Submission
+- **What it should do:** `https://clearance.co.ke/` must be verified in both GSC and Bing Webmaster Tools with `https://clearance.co.ke/wp-sitemap.xml` submitted and homepage indexing requested in GSC.
+- **Test Steps:**
+  1. Check live HTML for `<meta name="google-site-verification" content="ZI33qRcP_vLfp_j8g_kZ06k4wMG0bUX9DYkpW_1nUiE" />`.
+  2. Check GSC Sitemaps & URL Inspection for `https://clearance.co.ke/`.
+  3. Check Bing Webmaster Tools Sitemaps for `https://clearance.co.ke/wp-sitemap.xml`.
+- **Expected Result:** GSC verified, `wp-sitemap.xml` Success, homepage indexed + indexing requested; Bing `wp-sitemap.xml` submitted & Processing (0 errors).
+- **Status:** **Pass**
+- **Date Tested:** 2026-12-31

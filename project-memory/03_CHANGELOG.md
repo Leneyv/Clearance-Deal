@@ -381,3 +381,15 @@ This file maintains an immutable, append-only record of all codebase, configurat
 - **How Tested & Result:** Verified via `curl -s https://clearance.co.ke/ | grep google-site-verification` (present), `php -l` (0 errors), and GSC live ownership verification (**Verified**), Sitemap (**Success**), and URL Inspection (**Indexing requested**).
 - **Breaking Risk:** None.
 - **How to Undo:** Remove the `google-site-verification` meta tag line from `inc/seo-aeo.php` (note: removing it will break GSC ownership re-verification).
+
+---
+
+### CHG-022
+- **Date & Time:** 2026-12-31 01:36 UTC
+- **Linked Command:** [CMD-021](./02_COMMAND_LOG.md#cmd-021)
+- **Type:** Config
+- **What Changed & Why:** Submitted `https://clearance.co.ke/wp-sitemap.xml` in Bing Webmaster Tools for the already-verified `https://clearance.co.ke/` property (previously no sitemap was registered in Bing).
+- **Files Touched:** External dashboard (Bing Webmaster Tools); logged in `/var/www/clearance/project-memory/`.
+- **How Tested & Result:** Verified on refreshed Bing Sitemaps dashboard: `Known sitemaps: 1`, `Status: Processing`, `0 errors`, `0 warnings`.
+- **Breaking Risk:** None.
+- **How to Undo:** Remove the sitemap from Bing Webmaster Tools Sitemaps page.
