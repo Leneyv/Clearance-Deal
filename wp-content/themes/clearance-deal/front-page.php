@@ -78,7 +78,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=e
 				<h1 class="ch-hero-h1">100% Genuine Human Hair.<br><span class="ch-scroll-orange">Clearance Prices.</span></h1>
 			</div>
 			<div class="ch-hero-state" aria-hidden="true">
-				<h1 class="ch-hero-h1">Luxury Makeup &amp; Beauty.<br><span class="ch-scroll-coral">Direct Batch Imports.</span></h1>
+				<h2 class="ch-hero-h1">Luxury Makeup &amp; Beauty.<br><span class="ch-scroll-coral">Direct Batch Imports.</span></h2>
 			</div>
 		</div>
 

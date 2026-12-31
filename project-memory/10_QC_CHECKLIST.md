@@ -281,3 +281,19 @@ This checklist provides repeatable, step-by-step test routines that any human en
 - **Status:** **Pass**
 - **Date Tested:** 2026-11-20
 
+
+---
+
+### QC-18: SEO, AEO & AI Search Audit Hardening
+- **What it should do:** Homepage must have strictly 1 `<h1>`, serve brand favicons (HTTP 200), emit `Organization` JSON-LD (`@id: #organization`); `robots.txt` must explicitly allow AI crawlers; cluster blog posts must emit `FAQPage` JSON-LD when Q&A `<h3>` pairs are present and show 3 related guide links.
+- **Test Steps:**
+  1. `curl -s https://clearance.co.ke/ | grep -oE '<h1[^>]*>' | wc -l`
+  2. `curl -s -o /dev/null -w "%{http_code}
+" https://clearance.co.ke/favicon.ico https://clearance.co.ke/apple-touch-icon.png`
+  3. `curl -s https://clearance.co.ke/ | grep -o '"@type":\["Organization","OnlineStore","Store"\]'`
+  4. `curl -s https://clearance.co.ke/robots.txt | grep -E '^(User-agent:|Sitemap:)'`
+  5. `curl -s https://clearance.co.ke/human-hair-wigs-price-in-kenya-guide/ | grep -c '"@type":"FAQPage"'`
+  6. `curl -s https://clearance.co.ke/human-hair-wigs-price-in-kenya-guide/ | grep -c 'Related Hair &amp; Wigs Guides'`
+- **Expected Result:** 1 `<h1>`, HTTP 200 on favicons, `Organization` schema present, 7 AI/search bots listed in `robots.txt`, `FAQPage` = 1, Related Guides = 1.
+- **Status:** **Pass**
+- **Date Tested:** 2026-12-31

@@ -304,3 +304,32 @@ This file maintains an immutable, append-only chronological record of all direct
 - **Result:** Done and tested
 - **Changelog Link:** [CHG-019](./03_CHANGELOG.md#chg-019)
 
+
+---
+
+### CMD-020
+- **Date & Time:** 2026-12-31 06:36 IST (01:06 UTC)
+- **User Instruction:** "Audit clearance.co.ke website codebase against the SEO, AEO (Answer Engine Optimization), and AI Search checklist below... Check every item in the codebase first. If already properly implemented, leave untouched. If missing or incomplete, implement cleanly... Output a clean summary table."
+- **Understanding:** Perform a comprehensive codebase and live-site audit of clearance.co.ke against every technical SEO, AEO, JSON-LD, on-page content, and analytics item; implement only missing/incomplete items without breaking existing layout, styling, or prior user rules (e.g., keeping visible publish dates hidden on blogs per CMD-012); and list external dashboard/business tasks as Manual Steps Needed.
+- **What was done:**
+  1. Audited live HTTP headers, `robots.txt`, `llms.txt`, `wp-sitemap.xml`, `inc/seo-aeo.php`, `header.php`, `footer.php`, `front-page.php`, `single.php`, active plugins, `site_icon`, and all 141 blog posts (image alt tags and FAQPage schema).
+  2. Updated `robots.txt` to explicitly allow AI crawlers (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Bingbot`) while keeping private route disallows and `Sitemap:`.
+  3. Generated `favicon.ico`, `favicon-32x32.png`, and `apple-touch-icon.png` from brand mark `assets/images/logo-mark.svg`, and injected favicon + apple-touch-icon `<link>` tags into `<head>` via `inc/seo-aeo.php`.
+  4. Fixed duplicate `<h1>` on `front-page.php` by converting the hidden second hero carousel slide from `<h1 class="ch-hero-h1">` to `<h2 class="ch-hero-h1">` (strictly 1 `<h1>` per page, identical styling).
+  5. Upgraded `inc/seo-aeo.php` JSON-LD schema: added `'Organization'` to `@type` with `@id: https://clearance.co.ke/#organization`, added commented `sameAs` TODO array (no fake URLs emitted), added auto-extraction of `FAQPage` JSON-LD on single blog posts that have Q&A `<h3>` pairs without inline `FAQPage` schema, and added an optional env-gated GA4 loader (`CLEARANCE_GA4_ID` / `GA4_MEASUREMENT_ID`).
+  6. Added a 3-article "Related Hair & Wigs Guides" internal linking section to `single.php`.
+  7. Flushed WP object/super cache and Nginx FastCGI cache; verified all fixes live and verified `/project-memory/` still returns HTTP 403.
+- **Files Created / Changed:**
+  - `/var/www/clearance/robots.txt`
+  - `/var/www/clearance/favicon.ico`
+  - `/var/www/clearance/favicon-32x32.png`
+  - `/var/www/clearance/apple-touch-icon.png`
+  - `/var/www/clearance/wp-content/themes/clearance-deal/front-page.php`
+  - `/var/www/clearance/wp-content/themes/clearance-deal/inc/seo-aeo.php`
+  - `/var/www/clearance/wp-content/themes/clearance-deal/single.php`
+  - `/var/www/clearance/project-memory/02_COMMAND_LOG.md`
+  - `/var/www/clearance/project-memory/03_CHANGELOG.md`
+  - `/var/www/clearance/project-memory/04_FEATURES_STATUS.md`
+  - `/var/www/clearance/project-memory/10_QC_CHECKLIST.md`
+- **Result:** Done and tested
+- **Changelog Link:** [CHG-020](./03_CHANGELOG.md#chg-020)

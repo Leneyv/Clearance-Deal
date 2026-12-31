@@ -82,6 +82,23 @@ add_filter( 'pre_get_document_title', function( $title ) {
     return $title;
 }, 20 );
 
+// ── 2b. Favicons & Apple Touch Icons + Optional Env-Gated GA4 ─────────────────
+add_action( 'wp_head', function() {
+    echo "\n<!-- Brand Favicons & App Touch Icons -->\n";
+    echo '<link rel="icon" href="' . esc_url( home_url( '/favicon.ico' ) ) . '" sizes="any">' . "\n";
+    echo '<link rel="icon" type="image/svg+xml" href="' . esc_url( get_template_directory_uri() . '/assets/images/logo-mark.svg' ) . '">' . "\n";
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( home_url( '/favicon-32x32.png' ) ) . '">' . "\n";
+    echo '<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( home_url( '/apple-touch-icon.png' ) ) . '">' . "\n";
+
+    // Optional Google Analytics 4 (GA4) — only loads when a real Measurement ID is configured via env/constant.
+    // TODO: Set define( 'CLEARANCE_GA4_ID', 'G-XXXXXXXXXX' ); in wp-config.php or GA4_MEASUREMENT_ID env var.
+    $ga4_id = defined( 'CLEARANCE_GA4_ID' ) ? CLEARANCE_GA4_ID : getenv( 'GA4_MEASUREMENT_ID' );
+    if ( ! empty( $ga4_id ) && preg_match( '/^G-[A-Z0-9]+$/', $ga4_id ) ) {
+        echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr( $ga4_id ) . '"></script>' . "\n";
+        echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" . esc_js( $ga4_id ) . "');</script>\n";
+    }
+}, 2 );
+
 // ── 3. Meta Description, Keywords, Canonical, OpenGraph & Twitter Cards ───────
 add_action( 'wp_head', function() {
     $canonical_url = home_url( '/' );
@@ -216,11 +233,21 @@ add_action( 'wp_head', function() {
         'inLanguage'      => 'en-KE',
     );
 
-    // B. OnlineStore / LocalBusiness Schema
+    // B. Organization / OnlineStore / LocalBusiness Schema
+    // TODO: Populate official verified brand URLs below (Instagram, Facebook, TikTok, LinkedIn, Google Business Profile, Wikipedia, Crunchbase).
+    // Empty/placeholder entries are intentionally omitted so invalid URLs are never emitted in live JSON-LD.
+    $brand_same_as = array_values( array_filter( array(
+        // 'https://www.instagram.com/REPLACE_WITH_OFFICIAL_HANDLE/',
+        // 'https://www.facebook.com/REPLACE_WITH_OFFICIAL_PAGE/',
+        // 'https://www.tiktok.com/@REPLACE_WITH_OFFICIAL_HANDLE',
+        // 'https://www.linkedin.com/company/REPLACE_WITH_OFFICIAL_SLUG/',
+        // 'https://maps.google.com/?cid=REPLACE_WITH_GBP_CID',
+    ) ) );
+
     $store_schema = array(
         '@context'        => 'https://schema.org',
-        '@type'           => array( 'OnlineStore', 'Store' ),
-        '@id'             => 'https://clearance.co.ke/#store',
+        '@type'           => array( 'Organization', 'OnlineStore', 'Store' ),
+        '@id'             => 'https://clearance.co.ke/#organization',
         'name'            => 'Clearance Deal Kenya',
         'alternateName'   => 'Clearance Deal Human Hair & Wigs Price in Kenya',
         'url'             => 'https://clearance.co.ke/',
@@ -288,6 +315,9 @@ add_action( 'wp_head', function() {
             'returnFees'         => 'https://schema.org/FreeReturn',
         ),
     );
+    if ( ! empty( $brand_same_as ) ) {
+        $store_schema['sameAs'] = $brand_same_as;
+    }
 
     // C. Comprehensive AEO FAQPage Schema (Targeting "Price in Kenya" Queries for AI Search & Google Overviews)
     $faq_schema = array(
@@ -532,5 +562,35 @@ add_action( 'wp_head', function() {
 
         echo '<script type="application/ld+json">' . wp_json_encode( $article_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
         echo '<script type="application/ld+json">' . wp_json_encode( $article_breadcrumbs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+
+        // Auto-extract FAQPage JSON-LD from Q&A headings if the post does not already include inline FAQPage schema.
+        if ( false === strpos( $post->post_content, '"FAQPage"' ) && false === strpos( $post->post_content, "'FAQPage'" ) ) {
+            $faq_entities = array();
+            if ( preg_match_all( '/<h3[^>]*>([^<]*\?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/is', $post->post_content, $qa_matches, PREG_SET_ORDER ) ) {
+                foreach ( $qa_matches as $qa ) {
+                    $q_text = trim( wp_strip_all_tags( $qa[1] ) );
+                    $a_text = trim( wp_strip_all_tags( $qa[2] ) );
+                    if ( $q_text && $a_text ) {
+                        $faq_entities[] = array(
+                            '@type'          => 'Question',
+                            'name'           => $q_text,
+                            'acceptedAnswer' => array(
+                                '@type' => 'Answer',
+                                'text'  => $a_text,
+                            ),
+                        );
+                    }
+                }
+            }
+            if ( ! empty( $faq_entities ) ) {
+                $post_faq_schema = array(
+                    '@context'   => 'https://schema.org',
+                    '@type'      => 'FAQPage',
+                    '@id'        => get_permalink( $post->ID ) . '#faq',
+                    'mainEntity' => $faq_entities,
+                );
+                echo '<script type="application/ld+json">' . wp_json_encode( $post_faq_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+            }
+        }
     }
 }, 10 );

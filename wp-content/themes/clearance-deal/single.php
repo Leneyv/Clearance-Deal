@@ -453,6 +453,57 @@ get_header();
 			</div>
 		</div>
 
+		<!-- Related Hair & Wigs Guides (Internal Linking) -->
+		<?php
+		$related_cat_ids      = wp_get_post_categories( get_the_ID() );
+		$related_guides_query = new WP_Query( array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => 3,
+			'post__not_in'        => array( get_the_ID() ),
+			'category__in'        => ! empty( $related_cat_ids ) ? $related_cat_ids : array(),
+			'orderby'             => 'rand',
+			'ignore_sticky_posts' => 1,
+			'no_found_rows'       => true,
+		) );
+		if ( ! $related_guides_query->have_posts() ) {
+			$related_guides_query = new WP_Query( array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 3,
+				'post__not_in'        => array( get_the_ID() ),
+				'orderby'             => 'rand',
+				'ignore_sticky_posts' => 1,
+				'no_found_rows'       => true,
+			) );
+		}
+		if ( $related_guides_query->have_posts() ) :
+			?>
+			<section class="cd-related-deals" style="margin-bottom:28px;">
+				<div class="cd-related-header">
+					<div>
+						<span style="font-size:11px; font-weight:800; color:#EAAA00; text-transform:uppercase; letter-spacing:0.8px; display:block; margin-bottom:4px;">Keep Reading</span>
+						<h3>Related Hair &amp; Wigs Guides</h3>
+					</div>
+					<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" style="font-size:13px; font-weight:700; color:#3A0F34; text-decoration:none;">
+						All Guides <i class="fa-solid fa-arrow-right" style="color:#EAAA00;"></i>
+					</a>
+				</div>
+				<ul style="list-style:none; margin:0; padding:0; display:grid; gap:10px;">
+					<?php while ( $related_guides_query->have_posts() ) : $related_guides_query->the_post(); ?>
+						<li style="background:#fdfafc; border:1px solid #DDE3E8; border-radius:10px; padding:12px 16px;">
+							<a href="<?php echo esc_url( get_permalink() ); ?>" style="color:#3A0F34; font-weight:700; font-size:14.5px; text-decoration:none; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+								<span><?php the_title(); ?></span>
+								<i class="fa-solid fa-chevron-right" style="font-size:11px; color:#EAAA00; flex-shrink:0;"></i>
+							</a>
+						</li>
+					<?php endwhile; wp_reset_postdata(); ?>
+				</ul>
+			</section>
+			<?php
+		endif;
+		?>
+
 		<!-- Related Featured Products -->
 		<?php
 		if ( function_exists( 'wc_get_products' ) ) {

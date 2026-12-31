@@ -343,3 +343,28 @@ This file maintains an immutable, append-only record of all codebase, configurat
 - **Breaking Risk:** None. All images are locally hosted on the existing WordPress uploads directory.
 - **How to Undo:** Revert `page-blog.php` and `archive.php` via git, and if necessary delete `_thumbnail_id` from posts where `post_type = 'post'`.
 
+
+---
+
+### CHG-020
+- **Date & Time:** 2026-12-31 01:10 UTC
+- **Linked Command:** [CMD-020](./02_COMMAND_LOG.md#cmd-020)
+- **Type:** Added / Fixed / Upgraded
+- **What Changed & Why:**
+  1. `robots.txt`: Added explicit `Allow: /` rules (with private route disallows) for `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, and `Bingbot` so AI search and answer engines explicitly know they may crawl public catalog and guide pages.
+  2. Favicons: Generated `favicon.ico` (16/32), `favicon-32x32.png`, and `apple-touch-icon.png` (180x180) from `assets/images/logo-mark.svg` using ImageMagick `convert` and output `<link rel="icon">` / `<link rel="apple-touch-icon">` tags in `inc/seo-aeo.php` (`wp_head` priority 2).
+  3. `front-page.php`: Changed the hidden second hero carousel heading from `<h1>` to `<h2>` (keeping `.ch-hero-h1` class) so the homepage has strictly 1 `<h1>` tag.
+  4. `inc/seo-aeo.php`: Added `'Organization'` to `@type` array with `@id: https://clearance.co.ke/#organization`; added commented `sameAs` TODO array (emits only non-empty real URLs); added automatic `FAQPage` JSON-LD extraction for single blog posts lacking inline `FAQPage` schema; added optional env-gated GA4 loader (`CLEARANCE_GA4_ID` or `GA4_MEASUREMENT_ID`).
+  5. `single.php`: Added "Related Hair & Wigs Guides" section rendering 3 related posts (same category, fallback to any published posts) to strengthen internal linking across all 141 articles.
+  6. Note on CMD-012 conflict: Visible publish/updated dates remain intentionally hidden on blog templates per earlier user instruction (CMD-012), while `datePublished` and `dateModified` remain present inside `BlogPosting` JSON-LD schema.
+- **Files Touched:**
+  - `/var/www/clearance/robots.txt`
+  - `/var/www/clearance/favicon.ico`
+  - `/var/www/clearance/favicon-32x32.png`
+  - `/var/www/clearance/apple-touch-icon.png`
+  - `/var/www/clearance/wp-content/themes/clearance-deal/front-page.php`
+  - `/var/www/clearance/wp-content/themes/clearance-deal/inc/seo-aeo.php`
+  - `/var/www/clearance/wp-content/themes/clearance-deal/single.php`
+- **How Tested & Result:** Ran `php -l` on all 3 PHP files (0 syntax errors). Flushed WP & Nginx caches and verified live via `curl`: homepage `<h1>` count = 1; all 3 favicon assets return HTTP 200 and link tags render in `<head>`; `Organization` `@type` emitted on homepage; `robots.txt` lists all 7 AI/search bots; sample cluster post (`human-hair-wigs-price-in-kenya-guide/`) emits `FAQPage` JSON-LD and renders "Related Hair & Wigs Guides"; `/project-memory/00_README_FOR_AI.md` returns HTTP 403.
+- **Breaking Risk:** Low. Visual styling is preserved; `sameAs` and GA4 output nothing until real values are configured.
+- **How to Undo:** `git revert` the CHG-020 commit and flush WP + Nginx caches.
